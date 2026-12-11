@@ -24,11 +24,13 @@ def f(frame):
     point.set_data([t[frame]], [x[frame]]) #not (t[frame], x[frame]) as input is array
     return point,    #returning tuple as in some cases we want to update more than one object, so we make a tuple out of all the objects to change
 #ani-->obj of FuncAnimation: if not used, ie anim(...) only, the object is destroyed
-ani=anim(fig1, f, frames=len(t), interval=50) #interval=time b/w 2 frames in ms
+ani=anim(fig1, f, frames=range(0,len(t),5), interval=50) #interval=time b/w 2 frames in ms, skipping every 5 frame
 
 plt.plot(t,x, label="parab.") #to track particle
 plt.legend()
 plt.grid()
+
+ani.save("results/Projectile_anim.gif", writer="pillow", fps=30, dpi=100)
 plt.show()
 
 
